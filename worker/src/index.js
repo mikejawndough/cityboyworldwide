@@ -147,7 +147,7 @@ async function handleCreateCheckout(request, env, corsHeaders) {
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
   form.set(
     "shipping_options[0][shipping_rate_data][display_name]",
-    hasStudio && hasPrintify ? "Standard Shipping (Printify + Studio)" : hasStudio ? "Insured Studio Shipping" : "Standard Shipping"
+    hasStudio && hasPrintify ? "Standard Shipping (Merch + Studio Art)" : hasStudio ? "Insured Studio Shipping" : "Standard Shipping"
   );
 
   // Add Stripe line items from trusted server catalog
@@ -160,7 +160,7 @@ async function handleCreateCheckout(request, env, corsHeaders) {
     form.set(
       `line_items[${idx}][price_data][product_data][description]`,
       item.product.fulfillment === "printify"
-        ? "Printed & shipped by Printify"
+        ? "Made to order • Worldwide tracked shipping"
         : "Handcrafted & shipped directly from CityBoy Worldwide studio"
     );
     form.set(`line_items[${idx}][price_data][product_data][metadata][sku]`, item.product.sku);
