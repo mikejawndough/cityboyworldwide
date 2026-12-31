@@ -338,7 +338,7 @@
     bagCheckoutStatus.textContent = "";
 
     if (!state.bag.length) {
-      bagItemsEl.innerHTML = `<div class="bag-empty"><p>Your bag is empty.</p><p>Add Printify merch or a one-of-one epoxy art piece to preview your order.</p></div>`;
+      bagItemsEl.innerHTML = `<div class="bag-empty"><p>Your bag is empty.</p><p>Add merch or a one-of-one epoxy art piece to preview your order.</p></div>`;
       return;
     }
 
@@ -349,7 +349,7 @@
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">
           <div>
             <p class="bag-item-title">${escapeHtml(item.title)}</p>
-            <p class="bag-item-meta">${escapeHtml(item.badge)}${item.size ? ` &bull; ${escapeHtml(item.size)}` : ""} &bull; ${escapeHtml(formatMoney(item.price))}<br>${item.fulfillment === "printify" ? "Ships via Printify" : "Ships from CBW studio"}</p>
+            <p class="bag-item-meta">${escapeHtml(item.badge)}${item.size ? ` &bull; ${escapeHtml(item.size)}` : ""} &bull; ${escapeHtml(formatMoney(item.price))}<br>${item.fulfillment === "printify" ? "Made to order • Tracked shipping" : "Ships from CBW studio"}</p>
             <div class="bag-item-controls">
               <div class="qty-stepper">
                 <button type="button" data-bag-action="dec" data-key="${escapeHtml(item.key)}" aria-label="Decrease quantity">&minus;</button>
@@ -583,7 +583,7 @@
 
     const subtotal = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
     const lines = state.bag
-      .map((i) => `• ${i.qty}× ${i.title}${i.size ? ` (${i.size})` : ""} — ${formatMoney(i.price * i.qty)} [${i.fulfillment === "printify" ? "Printify" : "Studio Epoxy"}]`)
+      .map((i) => `• ${i.qty}× ${i.title}${i.size ? ` (${i.size})` : ""} — ${formatMoney(i.price * i.qty)} [${i.fulfillment === "printify" ? "Merch" : "Studio Epoxy"}]`)
       .join("\n");
     const subject = encodeURIComponent("CityBoy Worldwide — Order Inquiry");
     const body = encodeURIComponent(
