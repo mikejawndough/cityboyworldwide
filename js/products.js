@@ -16,10 +16,10 @@ window.CBW_CONFIG = {
   // Optional: connect Formspree / Web3Forms endpoint for drop list signups
   formEndpoint: "",
   email: "hello@cityboyworldwide.com",
-  instagramHandle: "@cityboyworldwide",
-  instagramUrl: "",
-  tiktokHandle: "@cityboyworldwide",
-  tiktokUrl: "",
+  streamInstagramHandle: "@cityboywav",
+  streamInstagramUrl: "https://www.instagram.com/cityboywav/",
+  merchInstagramHandle: "@cityboyapparelco",
+  merchInstagramUrl: "https://www.instagram.com/cityboyapparelco/",
   // Twitch channel
   twitchUrl: "https://www.twitch.tv/cityboywav",
   streamEmbedUrl: ""
