@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Stream — CityBoy Worldwide</title>
+  <meta name="description" content="Catch CityBoy Worldwide live streams, studio epoxy pours, schedule, and creator socials — plus merch and original art.">
+  <link rel="canonical" href="https://cityboyworldwide.com/stream.html">
+  <meta property="og:title" content="Live Stream — CityBoy Worldwide">
+  <meta property="og:description" content="Watch CityBoy Worldwide live, check the stream schedule, and connect on every platform.">
+  <meta property="og:url" content="https://cityboyworldwide.com/stream.html">
+  <meta property="og:image" content="https://cityboyworldwide.com/assets/images/hero-epoxy.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <p>
+        <span class="dot" aria-hidden="true"></span>
+        <span>CityBoy Worldwide Live &mdash; Streams, Printify Merch &amp; Hand-Poured Epoxy Art</span>
+      </p>
+      <a href="merch.html">Shop Merch &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CityBoy Worldwide Home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-text">
+          <strong>CityBoy</strong>
+          <span>Worldwide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="stream.html" class="is-active" aria-current="page"><span class="nav-live-dot" aria-hidden="true"></span>Live</a>
+        <a href="merch.html">Printify Merch</a>
+        <a href="art.html">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-button" id="bag-toggle" aria-label="Open shopping bag" aria-controls="bag-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="index.html">Home</a>
+      <a href="stream.html" class="is-active" aria-current="page"><span class="nav-live-dot" aria-hidden="true"></span>Live</a>
+      <a href="merch.html">Printify Merch</a>
+      <a href="art.html">Epoxy Art</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img src="assets/images/hero-epoxy.jpg" alt="">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <p class="eyebrow is-orange">On Air &bull; NYC Energy</p>
+          <h1>Watch <span class="accent-gradient">Live</span></h1>
+          <p class="lead">
+            Tune into CityBoy Worldwide broadcasts &mdash; live sessions, community hangouts, merch previews, and behind-the-scenes epoxy pours straight from the studio.
+          </p>
+        </div>
+
+        <div class="page-hero-meta">
+          <span class="info-pill is-orange">Live Streamer</span>
+          <span class="info-pill is-blue">Clips &amp; VODs</span>
+          <span class="info-pill is-gold">Studio Pours</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stream Player + Schedule -->
+    <section class="section">
+      <div class="container">
+        <div class="stream-grid">
+          <div class="stream-stage" id="stream-stage">
+            <img class="stream-stage-bg" src="assets/images/studio-pour.jpg" alt="">
+            <div class="stream-stage-overlay">
+              <span class="tag tag-live"><span class="dot" aria-hidden="true"></span> Stream Hub Ready</span>
+              <h2>Live Player Goes Right Here</h2>
+              <p>Paste your Twitch, YouTube Live, or Kick embed URL into <code>streamEmbedUrl</code> in <code>js/products.js</code> to broadcast directly on cityboyworldwide.com.</p>
+              <a href="contact.html#drop-list" class="btn btn-primary">Get Live Notifications</a>
+            </div>
+          </div>
+
+          <aside class="stream-sidebar" aria-label="Stream schedule and channels">
+            <div>
+              <p class="eyebrow is-gold" style="margin-bottom:0.25rem">Schedule</p>
+              <h3>Stream Lineup</h3>
+            </div>
+
+            <ul class="schedule-list">
+              <li>
+                <span class="schedule-day">Weeknights</span>
+                <strong>Main Broadcast &amp; Chat</strong>
+              </li>
+              <li>
+                <span class="schedule-day">Studio Sessions</span>
+                <strong>Live Epoxy Art Pours</strong>
+              </li>
+              <li>
+                <span class="schedule-day">Drop Days</span>
+                <strong>New Printify Merch Reveals</strong>
+              </li>
+            </ul>
+
+            <div class="platform-links">
+              <a href="contact.html" id="stream-twitch-link" class="btn btn-blue btn-full">Follow on Twitch</a>
+              <a href="contact.html" id="stream-youtube-link" class="btn btn-secondary btn-full">Watch on YouTube</a>
+              <a href="contact.html" id="stream-kick-link" class="btn btn-outline-sm" style="justify-content:center">Follow on Kick &nearr;</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support the Stream -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow is-orange">Support the Channel</p>
+            <h2 class="section-title">Rep the Brand. Own the Art.</h2>
+          </div>
+          <p class="section-sub">
+            Every hoodie, hat, and one-of-one resin piece supports the stream and future CityBoy Worldwide drops directly.
+          </p>
+        </div>
+
+        <div class="department-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <a href="merch.html" class="dept-card" style="aspect-ratio:4/3">
+            <img src="assets/images/merch-hoodie.jpg" alt="Heavyweight washed-black pullover hoodie" loading="lazy">
+            <div class="dept-overlay">
+              <span class="tag">Printify Merch</span>
+              <h3>Wear the Stream</h3>
+              <p>Fresh Printify drops shipped straight to your door with global tracking.</p>
+              <span class="inline-link">Shop Merch Tab &rarr;</span>
+            </div>
+          </a>
+
+          <a href="art.html" class="dept-card" style="aspect-ratio:4/3">
+            <img src="assets/images/epoxy-wall-art.jpg" alt="Framed obsidian, blue, and gold epoxy resin wall art" loading="lazy">
+            <div class="dept-overlay">
+              <span class="tag tag-muted">Handcrafted Epoxy</span>
+              <h3>Made in the Studio</h3>
+              <p>Original 1-of-1 epoxy resin panels, coasters, and custom commissions poured by hand.</p>
+              <span class="inline-link">Shop Epoxy Art Tab &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">CB</span>
+          <span class="brand-text">
+            <strong>CityBoy</strong>
+            <span>Worldwide</span>
+          </span>
+        </a>
+        <p>Live streams, Printify merch, and hand-poured epoxy art — built with NYC energy.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="stream.html">Live Stream</a>
+        <a href="merch.html">Printify Merch</a>
+        <a href="art.html">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Epoxy Studio</h4>
+        <a href="art.html">Available Pieces</a>
+        <a href="art.html#craft">Our Process</a>
+        <a href="art.html#commission">Custom Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:hello@cityboyworldwide.com" id="footer-email-link">Email Us</a>
+        <a href="contact.html">Instagram</a>
+        <a href="contact.html">TikTok</a>
+        <a href="contact.html#drop-list">Drop List</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> CityBoy Worldwide. All rights reserved.</p>
+      <p class="mono-subtle">cityboyworldwide.com</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="icon-close" id="qv-close" aria-label="Close product details">&times;</button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img id="qv-image" src="" alt="">
+        </div>
+        <div class="qv-body">
+          <div class="qv-meta">
+            <span class="product-badge" id="qv-badge"></span>
+            <span class="spec-label" id="qv-sku"></span>
+          </div>
+          <h3 id="qv-title"></h3>
+          <p class="qv-price" id="qv-price"></p>
+          <p class="qv-description" id="qv-description"></p>
+
+          <ul class="qv-specs" id="qv-specs"></ul>
+
+          <div class="qv-options" id="qv-size-wrap" hidden>
+            <label for="qv-size">Size</label>
+            <div class="size-pills" id="qv-size-pills" role="radiogroup" aria-label="Select size"></div>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" class="btn btn-primary btn-full" id="qv-add-btn">Add to Bag</button>
+            <a href="#" class="btn btn-secondary btn-full" id="qv-external-btn" target="_blank" rel="noopener noreferrer" hidden>Buy Now &nearr;</a>
+          </div>
+          <p class="qv-note" id="qv-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true">
+    <div class="bag-header">
+      <h2 id="bag-title">Your Bag</h2>
+      <button type="button" class="icon-close" id="bag-close" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="bag-items" id="bag-items"></div>
+
+    <div class="bag-footer">
+      <div class="bag-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong id="bag-subtotal">$0.00</strong>
+      </div>
+      <p class="bag-hint">Secure checkout via Stripe. Printify merch ships automatically from Printify; epoxy art ships directly from our studio.</p>
+      <button type="button" class="btn btn-primary btn-full" id="bag-checkout-btn">Checkout Securely with Stripe</button>
+      <p class="form-status" id="bag-checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
