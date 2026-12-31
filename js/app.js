@@ -8,6 +8,9 @@
   const BAG_KEY = "cbw_bag_v1";
 
   const PAGE_SIZE = 24;
+
+  // Elements
+  const grid = document.getElementById("product-grid");
   const catalogMode = grid?.dataset.catalogMode || "all";
 
   const state = {
@@ -19,9 +22,6 @@
     activeProduct: null,
     selectedSize: ""
   };
-
-  // Elements
-  const grid = document.getElementById("product-grid");
   const filterTabs = document.querySelectorAll(".filter-tab");
   const searchInput = document.getElementById("catalog-search");
   const sortSelect = document.getElementById("catalog-sort");
@@ -293,7 +293,7 @@
     grid.innerHTML = list
       .map((item) => {
         const isUpcoming = item.category === "upcoming" || item.price === null;
-        const isRemoteMockup = /^https?:\/\/images\.printify\.com/i.test(item.image || "");
+        const isRemoteMockup = /^https?:\/\/images(-api)?\.printify\.com/i.test(item.image || "");
         const badgeClass =
           item.category === "printify"
             ? "is-printify"
