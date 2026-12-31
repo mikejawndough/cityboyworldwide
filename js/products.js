@@ -19,7 +19,13 @@ window.CBW_CONFIG = {
   instagramHandle: "@cityboyworldwide",
   instagramUrl: "",
   tiktokHandle: "@cityboyworldwide",
-  tiktokUrl: ""
+  tiktokUrl: "",
+  // Stream channels — paste your live links or embed URL to activate the player on stream.html
+  twitchUrl: "",
+  youtubeUrl: "",
+  kickUrl: "",
+  // Example Twitch embed: "https://player.twitch.tv/?channel=YOURCHANNEL&parent=cityboyworldwide.com"
+  streamEmbedUrl: ""
 };
 
 window.CBW_PRODUCTS = [
