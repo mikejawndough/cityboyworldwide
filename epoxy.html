@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epoxy Art — CityBoy Worldwide</title>
+  <meta name="description" content="One-of-one handcrafted epoxy resin wall panels, coasters, and custom commissions poured and shipped directly by CityBoy Worldwide.">
+  <link rel="canonical" href="https://cityboyworldwide.com/epoxy.html">
+  <meta property="og:title" content="Epoxy Art — CityBoy Worldwide">
+  <meta property="og:description" content="Hand-poured epoxy resin art and custom commissions shipped directly from our studio.">
+  <meta property="og:url" content="https://cityboyworldwide.com/epoxy.html">
+  <meta property="og:image" content="https://cityboyworldwide.com/assets/images/epoxy-wall-art.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <p>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Epoxy Studio &mdash; Every Piece Crafted &amp; Shipped Directly by CityBoy Worldwide</span>
+      </p>
+      <a href="#commission">Request a Custom Piece &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CityBoy Worldwide Home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-text">
+          <strong>CityBoy</strong>
+          <span>Worldwide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="merch.html">Printify Merch</a>
+        <a href="epoxy.html" class="is-active" aria-current="page">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-button" id="bag-toggle" aria-label="Open shopping bag" aria-controls="bag-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="index.html">Home</a>
+      <a href="merch.html">Printify Merch</a>
+      <a href="epoxy.html" class="is-active" aria-current="page">Epoxy Art</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img src="assets/images/epoxy-wall-art.jpg" alt="">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <p class="eyebrow">The Epoxy Studio</p>
+          <h1>One-of-One <span class="accent-gradient">Epoxy Art</span></h1>
+          <p class="lead">
+            Mirror-gloss wall panels, coaster sets, and custom colorways poured in layers by hand and shipped insured straight from our studio.
+          </p>
+        </div>
+
+        <div class="page-hero-meta">
+          <span class="info-pill is-gold">1-of-1 Originals</span>
+          <span class="info-pill">Studio Shipped</span>
+          <span class="info-pill">Custom Commissions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Epoxy Catalog -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="catalog-toolbar" role="region" aria-label="Epoxy gallery filters">
+          <div class="filter-tabs" role="tablist" aria-label="Epoxy piece types">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All Pieces</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="1-of-1">1 of 1</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="made-to-order">Made to Order</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="custom">Custom Pour</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-field" for="catalog-search">
+              <span class="sr-only">Search epoxy art</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="catalog-search" placeholder="Search epoxy art..." autocomplete="off">
+            </label>
+
+            <label class="sort-field" for="catalog-sort">
+              <span class="sr-only">Sort epoxy art</span>
+              <select id="catalog-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" data-catalog-mode="epoxy" aria-live="polite"></div>
+
+        <div class="catalog-note">
+          <p>
+            <strong>Studio Fulfillment:</strong> All epoxy art orders are produced, inspected, carefully cushioned, and shipped directly by CityBoy Worldwide. Combine with Printify merch in one Stripe Checkout.
+          </p>
+          <a href="#commission" class="btn btn-outline-sm">Start Custom Order &darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Process -->
+    <section class="section section-alt" id="craft">
+      <div class="container split-layout">
+        <div class="craft-media">
+          <div class="craft-image-wrap">
+            <img src="assets/images/studio-pour.jpg" alt="Liquid gold and deep teal epoxy resin poured in the studio" loading="lazy">
+          </div>
+          <div class="craft-badge">
+            <span class="badge-mono">STUDIO NOTE</span>
+            <p>No two resin pours repeat. Every piece ships sealed, cured, and signed.</p>
+          </div>
+        </div>
+
+        <div class="craft-content">
+          <p class="eyebrow">How It's Made</p>
+          <h2 class="section-title">Poured in Layers. Finished Like Glass.</h2>
+          <p class="lead">
+            Every CityBoy Worldwide resin piece is mixed by hand, pigmented with metallic powders and translucent dyes, torched for clarity, and cured to a deep mirror finish.
+          </p>
+
+          <ol class="process-list">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <h3>Palette &amp; Concept</h3>
+                <p>Choose from obsidian, ocean teal, emerald, smoked quartz, walnut, copper, or custom brand colors.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <h3>Layered Hand Pour</h3>
+                <p>Poured in controlled stages to build real visual depth, veining, and organic movement.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <h3>Cure, Sand &amp; Seal</h3>
+                <p>72-hour dust-free cure, edge finishing, protective flood coat, and careful cushioned shipping.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="craft-actions">
+            <a href="#commission" class="btn btn-primary">Request a Custom Piece</a>
+            <a href="merch.html" class="btn btn-secondary">Shop Printify Merch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Commission -->
+    <section class="section" id="commission">
+      <div class="container commission-layout">
+        <div class="commission-info">
+          <p class="eyebrow">Bespoke Work</p>
+          <h2 class="section-title">Commission Your Own Epoxy Art</h2>
+          <p class="lead">
+            Looking for a statement wall panel, coaster set, tray, or color-matched piece for your home, studio, or business? Share your idea and dimensions to start a custom build.
+          </p>
+
+          <div class="commission-specs">
+            <div>
+              <span class="spec-label">Turnaround</span>
+              <strong>1&ndash;3 Weeks</strong>
+            </div>
+            <div>
+              <span class="spec-label">Sizes</span>
+              <strong>Coasters to Wall Panels</strong>
+            </div>
+            <div>
+              <span class="spec-label">Shipping</span>
+              <strong>Insured Studio Pack</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="card-form" id="commission-form" novalidate>
+          <h3>Custom Order Inquiry</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="comm-name">Name</label>
+              <input type="text" id="comm-name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="comm-email">Email</label>
+              <input type="email" id="comm-email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="comm-type">Piece Type</label>
+              <select id="comm-type" name="type">
+                <option value="Wall Art Panel">Wall Art Panel</option>
+                <option value="Walnut &amp; Resin Tray">Walnut &amp; Resin Tray</option>
+                <option value="Coaster Set">Coaster Set</option>
+                <option value="Custom Tabletop">Custom Tabletop</option>
+                <option value="Other / Brand Piece">Other / Brand Piece</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comm-budget">Estimated Budget</label>
+              <select id="comm-budget" name="budget">
+                <option value="$75 - $150">$75 &ndash; $150</option>
+                <option value="$150 - $350">$150 &ndash; $350</option>
+                <option value="$350 - $750">$350 &ndash; $750</option>
+                <option value="$750+">$750+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="comm-colors">Colors, Dimensions &amp; Notes</label>
+            <textarea id="comm-colors" name="notes" rows="4" placeholder="Tell us the size, color palette (e.g., obsidian + gold leaf), and where it'll live..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Commission Request</button>
+          <p class="form-status" id="commission-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">CB</span>
+          <span class="brand-text">
+            <strong>CityBoy</strong>
+            <span>Worldwide</span>
+          </span>
+        </a>
+        <p>Printify merch, handcrafted epoxy art, and more coming soon.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="merch.html">Printify Merch</a>
+        <a href="epoxy.html">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Epoxy Studio</h4>
+        <a href="epoxy.html">Available Pieces</a>
+        <a href="epoxy.html#craft">Our Process</a>
+        <a href="epoxy.html#commission">Custom Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:hello@cityboyworldwide.com" id="footer-email-link">Email Us</a>
+        <a href="contact.html">Instagram</a>
+        <a href="contact.html">TikTok</a>
+        <a href="contact.html#drop-list">Drop List</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> CityBoy Worldwide. All rights reserved.</p>
+      <p class="mono-subtle">cityboyworldwide.com</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="icon-close" id="qv-close" aria-label="Close product details">&times;</button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img id="qv-image" src="" alt="">
+        </div>
+        <div class="qv-body">
+          <div class="qv-meta">
+            <span class="product-badge" id="qv-badge"></span>
+            <span class="spec-label" id="qv-sku"></span>
+          </div>
+          <h3 id="qv-title"></h3>
+          <p class="qv-price" id="qv-price"></p>
+          <p class="qv-description" id="qv-description"></p>
+
+          <ul class="qv-specs" id="qv-specs"></ul>
+
+          <div class="qv-options" id="qv-size-wrap" hidden>
+            <label for="qv-size">Size</label>
+            <div class="size-pills" id="qv-size-pills" role="radiogroup" aria-label="Select size"></div>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" class="btn btn-primary btn-full" id="qv-add-btn">Add to Bag</button>
+            <a href="#" class="btn btn-secondary btn-full" id="qv-external-btn" target="_blank" rel="noopener noreferrer" hidden>Buy Now &nearr;</a>
+          </div>
+          <p class="qv-note" id="qv-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true">
+    <div class="bag-header">
+      <h2 id="bag-title">Your Bag</h2>
+      <button type="button" class="icon-close" id="bag-close" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="bag-items" id="bag-items"></div>
+
+    <div class="bag-footer">
+      <div class="bag-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong id="bag-subtotal">$0.00</strong>
+      </div>
+      <p class="bag-hint">Secure checkout via Stripe. Printify merch ships automatically from Printify; epoxy art ships directly from our studio.</p>
+      <button type="button" class="btn btn-primary btn-full" id="bag-checkout-btn">Checkout Securely with Stripe</button>
+      <p class="form-status" id="bag-checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
