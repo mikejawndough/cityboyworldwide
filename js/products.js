@@ -13,7 +13,7 @@ window.CBW_CONFIG = {
   checkoutApiUrl: "",
   // Optional backup store URL (leave empty to hide external button)
   printifyStoreUrl: "",
-  // Optional: connect Formspree / Web3Forms endpoint for commissions & drop list
+  // Optional: connect Formspree / Web3Forms endpoint for drop list signups
   formEndpoint: "",
   email: "hello@cityboyworldwide.com",
   instagramHandle: "@cityboyworldwide",
@@ -84,7 +84,7 @@ window.CBW_PRODUCTS = [
     category: "epoxy",
     fulfillment: "studio",
     fulfillmentLabel: "Handcrafted & shipped by CityBoy Worldwide studio",
-    badge: "Made to Order",
+    badge: "Ready to Ship",
     price: 58,
     image: "assets/images/epoxy-coasters.jpg",
     description: "Set of four hexagonal resin coasters featuring deep emerald, obsidian black, pearl marble, and hand-painted metallic gold edges.",
@@ -94,23 +94,18 @@ window.CBW_PRODUCTS = [
     isSample: true
   },
   {
-    id: "cbw-epoxy-custom-01",
+    id: "cbw-epoxy-pour-01",
     sku: "EPX-103",
-    title: "Custom Colorway Pour (18\" × 24\")",
+    title: "Midnight Teal & Gold Pour (18\" × 24\")",
     category: "epoxy",
     fulfillment: "studio",
     fulfillmentLabel: "Handcrafted & shipped by CityBoy Worldwide studio",
-    badge: "Custom Pour",
+    badge: "1 of 1 Resin",
     price: 185,
-    sizePrices: {
-      "12\" × 16\"": 125,
-      "18\" × 24\"": 185,
-      "24\" × 36\"": 295
-    },
     image: "assets/images/studio-pour.jpg",
-    description: "Choose your own palette and metallic accents for a bespoke hand-poured resin panel crafted specifically for your space, studio, or brand.",
-    specs: ["Made to order in 1–3 weeks", "Custom pigment & metallic leaf", "Shipped directly from our studio"],
-    sizes: ["12\" × 16\"", "18\" × 24\"", "24\" × 36\""],
+    description: "Original hand-poured resin panel swirling deep teal-obsidian with metallic gold veining and a mirror-gloss flood coat.",
+    specs: ["18\" × 24\" original panel", "Metallic pigment & flood coat", "Shipped directly from our studio"],
+    sizes: [],
     featured: 5,
     isSample: true
   },
