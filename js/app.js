@@ -303,11 +303,13 @@
 
     if (loadMoreWrap && loadMoreBtn && loadMoreCount) {
       const remaining = allMatching.length - list.length;
+      const showAllBtn = document.getElementById("show-all-btn");
       if (remaining > 0) {
         loadMoreWrap.hidden = false;
         const nextBatch = Math.min(PAGE_SIZE, remaining);
         loadMoreBtn.textContent = `Load ${nextBatch} More`;
-        loadMoreCount.textContent = `${remaining} more ${remaining === 1 ? "item" : "items"} available`;
+        if (showAllBtn) showAllBtn.textContent = `Show All (${allMatching.length})`;
+        loadMoreCount.textContent = `Showing ${list.length} of ${allMatching.length} • ${remaining} more available`;
       } else {
         loadMoreWrap.hidden = true;
       }
@@ -612,9 +614,30 @@
     renderProducts();
   });
 
-  loadMoreBtn?.addEventListener("click", () => {
-    state.visibleCount += PAGE_SIZE;
-    renderProducts();
+  document.addEventListener("click", (e) => {
+    const moreBtn = e.target.closest("#load-more-btn");
+    if (moreBtn) {
+      e.preventDefault();
+      const prevCount = grid ? grid.querySelectorAll(".product-card").length : 0;
+      const total = getFilteredProducts().length;
+      state.visibleCount = Math.min(state.visibleCount + PAGE_SIZE, total);
+      renderProducts();
+      const cards = grid ? grid.querySelectorAll(".product-card") : [];
+      if (cards.length > prevCount) {
+        cards[prevCount].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`Showing ${Math.min(state.visibleCount, total)} of ${total} items`);
+      return;
+    }
+
+    const allBtn = e.target.closest("#show-all-btn");
+    if (allBtn) {
+      e.preventDefault();
+      const total = getFilteredProducts().length;
+      state.visibleCount = total;
+      renderProducts();
+      showToast(`Showing all ${total} items`);
+    }
   });
 
   catalogResetBtn?.addEventListener("click", () => {
