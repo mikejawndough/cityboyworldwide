@@ -6,7 +6,7 @@
   <title>Order Confirmed — CityBoy Worldwide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -16,8 +16,8 @@
       place-items: center;
       padding: 2rem 1.25rem;
       background:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
-        radial-gradient(circle at 80% 80%, rgba(212, 162, 89, 0.14), transparent 42%),
+        radial-gradient(circle at 18% 20%, rgba(245, 197, 24, 0.12), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(79, 134, 247, 0.12), transparent 44%),
         var(--bg);
     }
     .status-card {
@@ -33,18 +33,21 @@
       width: 60px;
       height: 60px;
       margin: 0 auto 1.25rem;
-      border-radius: 50%;
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--accent-cyan);
+      background: rgba(245, 197, 24, 0.14);
+      border: 1px solid rgba(245, 197, 24, 0.55);
+      color: var(--accent-gold);
     }
     .status-card h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 4vw, 2.5rem);
-      line-height: 1.1;
+      font-size: clamp(2.4rem, 5vw, 3.3rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 0.96;
     }
     .status-card > p {
       color: var(--text-muted);
