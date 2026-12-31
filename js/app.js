@@ -179,28 +179,56 @@
     }
   }
 
+  function getPrimaryMerchType(product) {
+    const tags = Array.isArray(product.tags)
+      ? product.tags.map((t) => String(t).toLowerCase().trim())
+      : [];
+
+    // 1. Explicit Printify tag override (e.g. add tag "cat:hoodies" in Printify)
+    const explicit = tags.find((t) => t.startsWith("cat:"));
+    if (explicit) return explicit.slice(4).trim();
+
+    const title = (product.title || "").toLowerCase();
+
+    // 2. Strict priority order prevents "Back Print" / "Money Bag" / "Paper Cup" collisions
+    if (/hoodie/.test(title)) return "hoodies";
+    if (/\b(?:sweatshirt|crewneck|sweater)\b/.test(title) && !/crewneck\s+t-shirt/.test(title)) {
+      return "crewnecks";
+    }
+    if (/t-shirt|\btee\b|graphic shirt|long sleeve|\bshirt\b/.test(title)) return "tees";
+    if (/backpack|tote|beanie|\bcap\b|\bhat\b|duffel|fanny/.test(title)) return "hats-bags";
+    if (/\bmug\b|tumbler|water bottle|coffee cup|\bglass\b/.test(title)) return "mugs";
+    if (/ashtray|coaster|mouse pad|poster|canvas|wall art|clock|puzzle|pillow|blanket|towel|candle|trinket|tray|golf ball|ping pong|speaker|sticker|decal/.test(title)) {
+      return "home-desk";
+    }
+
+    // Fallback to Printify tags if title doesn't specify type (e.g. "Big Punisher", "Thor Baby")
+    const tagText = tags.join(" ");
+    if (/hoodie/.test(tagText)) return "hoodies";
+    if (/sweatshirt|crewneck|sweater/.test(tagText)) return "crewnecks";
+    if (/t-shirt|\btee\b|shirt/.test(tagText)) return "tees";
+    if (/hat|cap|beanie|bag|tote|backpack/.test(tagText)) return "hats-bags";
+    if (/mug|cup|tumbler|drinkware/.test(tagText)) return "mugs";
+    if (/home|desk|poster|canvas|puzzle|clock|speaker|golf|coaster|ashtray/.test(tagText)) return "home-desk";
+
+    return "other";
+  }
+
   function matchesMerchFilter(product, filter) {
     const title = (product.title || "").toLowerCase();
-    switch (filter) {
-      case "tees":
-        return /t-shirt|\btee\b|graphic shirt|long sleeve|\bshirt\b/.test(title) && !/sweatshirt|hoodie/.test(title);
-      case "hoodies":
-        return /hoodie/.test(title);
-      case "crewnecks":
-        return /sweatshirt|crewneck/.test(title);
-      case "hats-bags":
-        return /\bhat\b|\bcap\b|beanie|\btote\b|\bbackpack\b|\bbag\b/.test(title);
-      case "mugs":
-        return /\bmug\b|\bcup\b|tumbler|bottle|glass/.test(title);
-      case "home-desk":
-        return /ashtray|coaster|mouse pad|poster|canvas|\bprint\b|pillow|blanket|towel|candle|trinket|tray/.test(title);
-      case "money-mafia":
-        return /money mafia/.test(title);
-      case "cinema-smoke":
-        return /cinema smoke/.test(title);
-      default:
-        return true;
+    const tags = Array.isArray(product.tags)
+      ? product.tags.map((t) => String(t).toLowerCase().trim())
+      : [];
+
+    // Collections can overlap with a product type cleanly
+    if (filter === "money-mafia") {
+      return /money mafia/.test(title) || tags.some((t) => t.includes("money mafia"));
     }
+    if (filter === "cinema-smoke") {
+      return /cinema smoke/.test(title) || tags.some((t) => t.includes("cinema smoke"));
+    }
+
+    return getPrimaryMerchType(product) === filter;
   }
 
   function getFilteredProducts() {
