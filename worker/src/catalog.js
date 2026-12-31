@@ -59,17 +59,12 @@ export const CATALOG = {
     fulfillment: "studio",
     isOneOfOne: false
   },
-  "cbw-epoxy-custom-01": {
+  "cbw-epoxy-pour-01": {
     sku: "EPX-103",
-    title: "Custom Colorway Pour (18\" × 24\")",
-    unitAmountCents: 18500, // $185.00 (size surcharges optional below)
+    title: "Midnight Teal & Gold Pour (18\" × 24\")",
+    unitAmountCents: 18500, // $185.00
     fulfillment: "studio",
-    isOneOfOne: false,
-    sizePricesCents: {
-      "12\" × 16\"": 12500,
-      "18\" × 24\"": 18500,
-      "24\" × 36\"": 29500
-    }
+    isOneOfOne: true
   }
 };
 
