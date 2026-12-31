@@ -958,27 +958,30 @@ code {
 /* Stream Player & Schedule Cards */
 .stream-grid {
   display: grid;
-  grid-template-columns: 1.55fr 0.85fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
   gap: 1.5rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .stream-stage {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid rgba(59, 156, 255, 0.45);
   background: var(--surface);
-  min-height: 390px;
+  min-height: 420px;
   display: grid;
   place-items: center;
   box-shadow: var(--shadow-lg);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1121px) {
   .stream-stage {
-    aspect-ratio: 16 / 9;
-    min-height: 440px;
+    height: auto;
+    min-height: 460px;
   }
 }
 
@@ -1032,6 +1035,8 @@ code {
 }
 
 .stream-sidebar {
+  width: 100%;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-top: 3px solid var(--ny-orange);
@@ -1456,6 +1461,8 @@ code {
 }
 
 .craft-image-wrap {
+  width: 100%;
+  max-width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid rgba(245, 132, 38, 0.35);
