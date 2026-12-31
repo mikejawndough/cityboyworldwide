@@ -1,28 +1,20 @@
 # CityBoy Worldwide
 
-Official storefront site for **CityBoy Worldwide** — featuring Printify apparel & merch drops, one-of-one handcrafted epoxy resin art, custom commission inquiries, and room for upcoming releases.
+Official multi-tab storefront for **CityBoy Worldwide** (`cityboyworldwide.com`) — featuring Printify merch, handcrafted studio epoxy art, and room for upcoming sections.
 
-## Project Structure
+## Pages / Tabs
 
-- `index.html` — Main storefront layout & sections
-- `css/styles.css` — Responsive dark luxury gallery styling
-- `js/products.js` — **Single file to edit** for products, prices, Printify store links, email, socials, and form endpoint
-- `js/app.js` — Category filters, search/sort, quick-view modal, shopping bag drawer, and form handling
-- `assets/images/` — Brand & product imagery
-- `assets/favicon.svg` — Site icon
+- `index.html` — **Home** tab (hero, section portals, featured picks, brand overview)
+- `merch.html` — **Printify Merch** tab (apparel & accessories fulfilled automatically by Printify)
+- `epoxy.html` — **Epoxy Art** tab (filtered gallery, studio process, custom commission inquiry)
+- `contact.html` — **Contact** tab (direct links, drop-list signup, future sections)
+- `success.html` / `cancel.html` — Post-Stripe Checkout confirmation and pause pages
 
-## Quick Customization
+## Store Configuration & Checkout
 
-Open `js/products.js` to update:
+- `js/products.js` — Editable client config (`checkoutApiUrl`, email, socials, catalog items)
+- `worker/` — Cloudflare Worker backend for **Stripe Checkout** + **Printify API fulfillment** + studio epoxy order alerts (`worker/README.md` has setup commands)
 
-1. **`printifyStoreUrl`** — Paste your live Printify Pop-Up Store (or Etsy/Shopify) URL.
-2. **`email`, `instagramHandle`, `instagramUrl`, `tiktokHandle`, `tiktokUrl`** — Add your real contact info and links.
-3. **`formEndpoint`** — Optional Formspree or Web3Forms endpoint to receive custom commission and drop-list email submissions directly.
-4. **`CBW_PRODUCTS`** — Add, remove, or edit Printify items, epoxy art pieces, prices, sizes, images, and `externalUrl` buy links.
+## Adding New Tabs Later
 
-## Publishing & Custom Domain
-
-This site is zero-build static HTML/CSS/JS designed for **GitHub Pages**.
-
-- Every push to `main` updates the live site automatically.
-- To connect a custom domain, add a `CNAME` file containing your domain name in the root of this repository and configure DNS records with your registrar (4 `A` records pointing to GitHub Pages IPs for the apex domain, plus a `CNAME` record for `www`).
+Copy any page (e.g. `merch.html`), update the `<nav class="main-nav">` and `<nav class="mobile-nav">` links across the HTML files, set `is-active` + `aria-current="page"` on the new tab, and push to `main`.
