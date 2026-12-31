@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Stream — CityBoy Worldwide</title>
-  <meta name="description" content="Catch CityBoy Worldwide live streams, studio epoxy pours, schedule, and creator socials — plus merch and original art.">
+  <title>Live on Twitch (@cityboywav) — CityBoy Worldwide</title>
+  <meta name="description" content="Watch CityBoy Worldwide live on Twitch at twitch.tv/cityboywav with live chat — NY roots, streaming out of Yuma, AZ.">
   <link rel="canonical" href="https://cityboyworldwide.com/stream.html">
-  <meta property="og:title" content="Live Stream — CityBoy Worldwide">
-  <meta property="og:description" content="Watch CityBoy Worldwide live, check the stream schedule, and connect on every platform.">
+  <meta property="og:title" content="Live on Twitch (@cityboywav) — CityBoy Worldwide">
+  <meta property="og:description" content="Watch CityBoy Worldwide live on Twitch with chat, plus original merch and hand-poured epoxy art.">
   <meta property="og:url" content="https://cityboyworldwide.com/stream.html">
   <meta property="og:image" content="https://cityboyworldwide.com/assets/images/hero-epoxy.jpg">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/styles.css?v=nyc5">
+  <link rel="stylesheet" href="css/styles.css?v=nyc6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,9 +28,9 @@
     <div class="container announcement-inner">
       <p>
         <span class="dot" aria-hidden="true"></span>
-        <span>CityBoy Worldwide Live &mdash; Streams, Merch &amp; Hand-Poured Epoxy Art</span>
+        <span>Live on Twitch &mdash; twitch.tv/cityboywav</span>
       </p>
-      <a href="merch.html">Shop Merch &rarr;</a>
+      <a href="https://www.twitch.tv/cityboywav" target="_blank" rel="noopener noreferrer">Open Twitch &nearr;</a>
     </div>
   </div>
 
@@ -94,44 +94,56 @@
           <p class="eyebrow is-orange">On Air &bull; NY &rarr; Yuma, AZ</p>
           <h1>Watch <span class="accent-gradient">Live</span></h1>
           <p class="lead">
-            Tune into CityBoy Worldwide broadcasts &mdash; live sessions, community hangouts, merch previews, and behind-the-scenes epoxy pours straight from the studio.
+            Tune into <strong>twitch.tv/cityboywav</strong> directly below and hang out in chat.
           </p>
         </div>
 
         <div class="page-hero-meta">
-          <span class="info-pill is-orange">Live Streamer</span>
-          <span class="info-pill is-blue">Clips &amp; VODs</span>
-          <span class="info-pill is-gold">Studio Pours</span>
+          <span class="info-pill is-orange">Twitch Live</span>
+          <span class="info-pill is-blue">@cityboywav</span>
+          <span class="info-pill is-gold">Live Chat</span>
         </div>
       </div>
     </section>
 
-    <!-- Stream Player + Schedule -->
+    <!-- Twitch Player + Dark Chat Embed -->
     <section class="section">
       <div class="container">
-        <div class="stream-grid">
-          <div class="stream-stage" id="stream-stage">
-            <img class="stream-stage-bg" src="assets/images/studio-pour.jpg" alt="">
-            <div class="stream-stage-overlay">
-              <span class="tag tag-live"><span class="dot" aria-hidden="true"></span> Stream Hub Ready</span>
-              <h2>Live Player Goes Right Here</h2>
-              <p>Paste your Twitch, YouTube Live, or Kick embed URL into <code>streamEmbedUrl</code> in <code>js/products.js</code> to broadcast directly on cityboyworldwide.com.</p>
-              <a href="contact.html#drop-list" class="btn btn-primary">Get Live Notifications</a>
+        <div class="twitch-layout">
+          <div class="twitch-main">
+            <div class="twitch-player-box">
+              <iframe
+                src="https://player.twitch.tv/?channel=cityboywav&amp;parent=cityboyworldwide.com&amp;parent=www.cityboyworldwide.com&amp;parent=mikejawndough.github.io&amp;autoplay=false"
+                title="cityboywav Twitch Live Stream"
+                allowfullscreen
+                allow="autoplay; fullscreen; picture-in-picture">
+              </iframe>
+            </div>
+
+            <div class="twitch-bar">
+              <div class="twitch-channel-meta">
+                <div class="twitch-avatar">
+                  <img src="assets/logo-cbw.png" alt="CBW">
+                </div>
+                <div>
+                  <strong>cityboywav</strong>
+                  <span>twitch.tv/cityboywav</span>
+                </div>
+              </div>
+
+              <div class="twitch-bar-actions">
+                <a href="https://www.twitch.tv/cityboywav" target="_blank" rel="noopener noreferrer" class="btn btn-twitch">Follow on Twitch &nearr;</a>
+                <a href="contact.html#drop-list" class="btn btn-outline-sm">Get Notified</a>
+              </div>
             </div>
           </div>
 
-          <aside class="stream-sidebar" aria-label="Streaming channels">
-            <div>
-              <p class="eyebrow is-gold" style="margin-bottom:0.25rem">Watch &amp; Follow</p>
-              <h3>Channels</h3>
-            </div>
-
-            <div class="platform-links" style="margin-top:0">
-              <a href="contact.html" id="stream-twitch-link" class="btn btn-blue btn-full">Follow on Twitch</a>
-              <a href="contact.html" id="stream-youtube-link" class="btn btn-secondary btn-full">Watch on YouTube</a>
-              <a href="contact.html" id="stream-kick-link" class="btn btn-outline-sm" style="justify-content:center">Follow on Kick &nearr;</a>
-            </div>
-          </aside>
+          <div class="twitch-chat-box">
+            <iframe
+              src="https://www.twitch.tv/embed/cityboywav/chat?darkpopout&amp;parent=cityboyworldwide.com&amp;parent=www.cityboyworldwide.com&amp;parent=mikejawndough.github.io"
+              title="cityboywav Twitch Chat">
+            </iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -205,10 +217,10 @@
 
       <div class="footer-col">
         <h4>Connect</h4>
+        <a href="https://www.twitch.tv/cityboywav" target="_blank" rel="noopener noreferrer">Twitch</a>
         <a href="mailto:hello@cityboyworldwide.com" id="footer-email-link">Email Us</a>
         <a href="contact.html">Instagram</a>
         <a href="contact.html">TikTok</a>
-        <a href="contact.html#drop-list">Drop List</a>
       </div>
     </div>
 
@@ -276,7 +288,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/products.js?v=3"></script>
+  <script src="js/products.js?v=4"></script>
   <script src="js/app.js?v=3"></script>
 </body>
 </html>
