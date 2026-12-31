@@ -111,13 +111,13 @@
       <div class="container">
         <div class="twitch-layout">
           <div class="twitch-main">
-            <div class="twitch-player-box">
-              <iframe
-                src="https://player.twitch.tv/?channel=cityboywav&amp;parent=cityboyworldwide.com&amp;parent=www.cityboyworldwide.com&amp;parent=mikejawndough.github.io&amp;autoplay=false"
-                title="cityboywav Twitch Live Stream"
-                allowfullscreen
-                allow="autoplay; fullscreen; picture-in-picture">
-              </iframe>
+            <div class="twitch-player-box" id="twitch-player-box">
+              <div class="stream-stage-overlay" id="twitch-player-fallback" style="position:absolute;inset:0;display:grid;place-content:center;max-width:none;background:radial-gradient(circle at 30% 25%, rgba(0,107,182,0.3), transparent 55%),radial-gradient(circle at 75% 80%, rgba(145,70,255,0.22), transparent 50%),#081226">
+                <span class="tag tag-live" style="justify-self:center;margin-bottom:0.5rem"><span class="dot" aria-hidden="true"></span> @cityboywav</span>
+                <h2 style="margin:0.25rem 0 0.5rem">Watch on Twitch</h2>
+                <p id="twitch-fallback-msg" style="max-width:420px;margin:0 auto 1.25rem">Embedded live video requires HTTPS. Tap below to watch live at twitch.tv/cityboywav.</p>
+                <a href="https://www.twitch.tv/cityboywav" target="_blank" rel="noopener noreferrer" class="btn btn-twitch" style="justify-self:center">Open twitch.tv/cityboywav &nearr;</a>
+              </div>
             </div>
 
             <div class="twitch-bar">
@@ -138,13 +138,46 @@
             </div>
           </div>
 
-          <div class="twitch-chat-box">
-            <iframe
-              src="https://www.twitch.tv/embed/cityboywav/chat?darkpopout&amp;parent=cityboyworldwide.com&amp;parent=www.cityboyworldwide.com&amp;parent=mikejawndough.github.io"
-              title="cityboywav Twitch Chat">
-            </iframe>
+          <div class="twitch-chat-box" id="twitch-chat-box">
+            <div class="stream-stage-overlay" id="twitch-chat-fallback" style="position:absolute;inset:0;display:grid;place-content:center;padding:1.5rem;max-width:none;background:#11131a">
+              <strong style="font-family:var(--font-heading);font-size:1.15rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.4rem">Twitch Chat</strong>
+              <p style="font-size:0.86rem;margin:0 auto 1.1rem;color:var(--text-muted)">Live chat loads automatically over HTTPS once SSL is active.</p>
+              <a href="https://www.twitch.tv/popout/cityboywav/chat" target="_blank" rel="noopener noreferrer" class="btn btn-outline-sm" style="justify-self:center">Open Popout Chat &nearr;</a>
+            </div>
           </div>
         </div>
+        <script>
+          (() => {
+            const isHttps = window.location.protocol === "https:";
+            const host = window.location.hostname;
+            if (!isHttps || !host) return;
+
+            const parents = Array.from(new Set([host, "cityboyworldwide.com", "www.cityboyworldwide.com", "mikejawndough.github.io"]));
+            const parentParams = parents.map((p) => "parent=" + encodeURIComponent(p)).join("&");
+
+            const playerBox = document.getElementById("twitch-player-box");
+            const playerFallback = document.getElementById("twitch-player-fallback");
+            if (playerBox) {
+              const player = document.createElement("iframe");
+              player.src = `https://player.twitch.tv/?channel=cityboywav&${parentParams}&autoplay=false`;
+              player.title = "cityboywav Twitch Live Stream";
+              player.allowFullscreen = true;
+              player.allow = "autoplay; fullscreen; picture-in-picture";
+              playerBox.appendChild(player);
+              if (playerFallback) playerFallback.style.display = "none";
+            }
+
+            const chatBox = document.getElementById("twitch-chat-box");
+            const chatFallback = document.getElementById("twitch-chat-fallback");
+            if (chatBox) {
+              const chat = document.createElement("iframe");
+              chat.src = `https://www.twitch.tv/embed/cityboywav/chat?darkpopout&${parentParams}`;
+              chat.title = "cityboywav Twitch Chat";
+              chatBox.appendChild(chat);
+              if (chatFallback) chatFallback.style.display = "none";
+            }
+          })();
+        </script>
       </div>
     </section>
 
