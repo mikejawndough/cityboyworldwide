@@ -7,12 +7,14 @@
   let products = Array.isArray(window.CBW_PRODUCTS) ? [...window.CBW_PRODUCTS] : [];
   const BAG_KEY = "cbw_bag_v1";
 
+  const PAGE_SIZE = 24;
   const catalogMode = grid?.dataset.catalogMode || "all";
 
   const state = {
     filter: "all",
     query: "",
     sort: "featured",
+    visibleCount: PAGE_SIZE,
     bag: loadBag(),
     activeProduct: null,
     selectedSize: ""
@@ -51,6 +53,12 @@
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   const toastEl = document.getElementById("toast");
+  const catalogMetaBar = document.getElementById("catalog-meta-bar");
+  const catalogCountLabel = document.getElementById("catalog-count-label");
+  const catalogResetBtn = document.getElementById("catalog-reset-btn");
+  const loadMoreWrap = document.getElementById("load-more-wrap");
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  const loadMoreCount = document.getElementById("load-more-count");
 
   let toastTimer = null;
 
@@ -171,6 +179,30 @@
     }
   }
 
+  function matchesMerchFilter(product, filter) {
+    const title = (product.title || "").toLowerCase();
+    switch (filter) {
+      case "tees":
+        return /t-shirt|\btee\b|graphic shirt|long sleeve|\bshirt\b/.test(title) && !/sweatshirt|hoodie/.test(title);
+      case "hoodies":
+        return /hoodie/.test(title);
+      case "crewnecks":
+        return /sweatshirt|crewneck/.test(title);
+      case "hats-bags":
+        return /\bhat\b|\bcap\b|beanie|\btote\b|\bbackpack\b|\bbag\b/.test(title);
+      case "mugs":
+        return /\bmug\b|\bcup\b|tumbler|bottle|glass/.test(title);
+      case "home-desk":
+        return /ashtray|coaster|mouse pad|poster|canvas|\bprint\b|pillow|blanket|towel|candle|trinket|tray/.test(title);
+      case "money-mafia":
+        return /money mafia/.test(title);
+      case "cinema-smoke":
+        return /cinema smoke/.test(title);
+      default:
+        return true;
+    }
+  }
+
   function getFilteredProducts() {
     const q = state.query.trim().toLowerCase();
     let base = products;
@@ -191,6 +223,8 @@
         matchesFilter = (p.badge || "").toLowerCase().includes("1 of 1");
       } else if (state.filter === "ready-to-ship") {
         matchesFilter = (p.badge || "").toLowerCase().includes("ready to ship");
+      } else if (catalogMode === "printify") {
+        matchesFilter = matchesMerchFilter(p, state.filter);
       } else {
         matchesFilter = p.category === state.filter;
       }
@@ -220,7 +254,37 @@
 
   function renderProducts() {
     if (!grid) return;
-    const list = getFilteredProducts();
+    const allMatching = getFilteredProducts();
+    const isPaginated = catalogMode === "printify" && allMatching.length > PAGE_SIZE;
+    const list = isPaginated ? allMatching.slice(0, state.visibleCount) : allMatching;
+
+    if (catalogMetaBar && catalogCountLabel) {
+      catalogMetaBar.hidden = false;
+      const shown = list.length;
+      const total = allMatching.length;
+      catalogCountLabel.textContent =
+        total === 0
+          ? "0 items found"
+          : shown < total
+          ? `Showing ${shown} of ${total} items`
+          : `${total} ${total === 1 ? "item" : "items"}`;
+      if (catalogResetBtn) {
+        catalogResetBtn.hidden = state.filter === "all" && !state.query.trim();
+      }
+    }
+
+    if (loadMoreWrap && loadMoreBtn && loadMoreCount) {
+      const remaining = allMatching.length - list.length;
+      if (remaining > 0) {
+        loadMoreWrap.hidden = false;
+        const nextBatch = Math.min(PAGE_SIZE, remaining);
+        loadMoreBtn.textContent = `Load ${nextBatch} More`;
+        loadMoreCount.textContent = `${remaining} more ${remaining === 1 ? "item" : "items"} available`;
+      } else {
+        loadMoreWrap.hidden = true;
+      }
+    }
+
     if (!list.length) {
       grid.innerHTML = `<div class="empty-state">No items match your filter. Try clearing the search or switching categories.</div>`;
       return;
@@ -229,6 +293,7 @@
     grid.innerHTML = list
       .map((item) => {
         const isUpcoming = item.category === "upcoming" || item.price === null;
+        const isRemoteMockup = /^https?:\/\/images\.printify\.com/i.test(item.image || "");
         const badgeClass =
           item.category === "printify"
             ? "is-printify"
@@ -243,7 +308,7 @@
         return `
           <article class="product-card" data-category="${escapeHtml(item.category)}">
             <div class="product-media" data-action="view" data-id="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="View details for ${escapeHtml(item.title)}">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="${isRemoteMockup ? "is-mockup" : ""}" loading="lazy">
               <span class="product-badge ${badgeClass}">${escapeHtml(item.badge)}</span>
             </div>
             <div class="product-info">
@@ -265,6 +330,7 @@
 
   function setFilter(nextFilter) {
     state.filter = nextFilter;
+    state.visibleCount = PAGE_SIZE;
     filterTabs.forEach((tab) => {
       const active = tab.dataset.filter === nextFilter;
       tab.classList.toggle("is-active", active);
@@ -407,20 +473,53 @@
     if (product.sizes && product.sizes.length) {
       qvSizeWrap.hidden = false;
       const labelEl = qvSizeWrap.querySelector("label");
-      if (labelEl) {
-        labelEl.textContent = product.sizes.some((s) => s.includes(" / ")) ? "Option" : "Size";
-      }
-      if (product.sizes.length > 8) {
-        qvSizePills.innerHTML = `<select id="qv-option-select" style="width:100%;height:42px;padding:0 0.9rem;border-radius:var(--radius-sm);background:var(--bg-alt);border:1px solid var(--border-strong);color:var(--text)">${product.sizes
-          .map((size) => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`)
-          .join("")}</select>`;
+      const allCompound =
+        product.sizes.length > 1 && product.sizes.every((s) => s.split(" / ").length === 2);
+
+      if (allCompound) {
+        if (labelEl) labelEl.textContent = "Select Variant";
+        const pairs = product.sizes.map((raw) => {
+          const [partA, partB] = raw.split(" / ").map((x) => x.trim());
+          return { raw, partA, partB };
+        });
+        const uniqueA = [...new Set(pairs.map((p) => p.partA))];
+        const firstA = uniqueA[0];
+        const matchingB = pairs.filter((p) => p.partA === firstA).map((p) => p.partB);
+        const firstPair = pairs[0];
+        state.selectedSize = firstPair.raw;
+
+        qvSizePills.innerHTML = `
+          <div class="option-split-grid">
+            <label class="option-select-group">
+              <span>Style / Color</span>
+              <select id="qv-opt-a" class="option-select">
+                ${uniqueA.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("")}
+              </select>
+            </label>
+            <label class="option-select-group">
+              <span>Size</span>
+              <select id="qv-opt-b" class="option-select">
+                ${matchingB.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        `;
       } else {
-        qvSizePills.innerHTML = product.sizes
-          .map(
-            (size, idx) =>
-              `<button type="button" class="size-pill ${idx === 0 ? "is-selected" : ""}" data-size="${escapeHtml(size)}" role="radio" aria-checked="${idx === 0}">${escapeHtml(size)}</button>`
-          )
-          .join("");
+        if (labelEl) {
+          labelEl.textContent = product.sizes.some((s) => s.includes(" / ")) ? "Option" : "Size";
+        }
+        if (product.sizes.length > 8) {
+          qvSizePills.innerHTML = `<select id="qv-option-select" class="option-select">${product.sizes
+            .map((size) => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`)
+            .join("")}</select>`;
+        } else {
+          qvSizePills.innerHTML = product.sizes
+            .map(
+              (size, idx) =>
+                `<button type="button" class="size-pill ${idx === 0 ? "is-selected" : ""}" data-size="${escapeHtml(size)}" role="radio" aria-checked="${idx === 0}">${escapeHtml(size)}</button>`
+            )
+            .join("");
+        }
       }
     } else {
       qvSizeWrap.hidden = true;
@@ -475,12 +574,25 @@
 
   searchInput?.addEventListener("input", (e) => {
     state.query = e.target.value;
+    state.visibleCount = PAGE_SIZE;
     renderProducts();
   });
 
   sortSelect?.addEventListener("change", (e) => {
     state.sort = e.target.value;
+    state.visibleCount = PAGE_SIZE;
     renderProducts();
+  });
+
+  loadMoreBtn?.addEventListener("click", () => {
+    state.visibleCount += PAGE_SIZE;
+    renderProducts();
+  });
+
+  catalogResetBtn?.addEventListener("click", () => {
+    state.query = "";
+    if (searchInput) searchInput.value = "";
+    setFilter("all");
   });
 
   grid?.addEventListener("click", (e) => {
@@ -503,10 +615,38 @@
   });
 
   qvSizePills?.addEventListener("change", (e) => {
-    const sel = e.target.closest("#qv-option-select");
-    if (!sel) return;
-    state.selectedSize = sel.value;
-    if (state.activeProduct && state.activeProduct.price !== null) {
+    if (!state.activeProduct) return;
+
+    const selA = e.target.closest("#qv-opt-a");
+    const selB = e.target.closest("#qv-opt-b");
+    if (selA || selB) {
+      const optAEl = document.getElementById("qv-opt-a");
+      const optBEl = document.getElementById("qv-opt-b");
+      if (!optAEl || !optBEl) return;
+
+      const pairs = (state.activeProduct.sizes || []).map((raw) => {
+        const [partA, partB] = raw.split(" / ").map((x) => x.trim());
+        return { raw, partA, partB };
+      });
+
+      if (selA) {
+        const matchingB = pairs.filter((p) => p.partA === optAEl.value).map((p) => p.partB);
+        const prevB = optBEl.value;
+        optBEl.innerHTML = matchingB
+          .map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`)
+          .join("");
+        if (matchingB.includes(prevB)) optBEl.value = prevB;
+      }
+
+      const found = pairs.find((p) => p.partA === optAEl.value && p.partB === optBEl.value);
+      state.selectedSize = found ? found.raw : `${optAEl.value} / ${optBEl.value}`;
+    } else {
+      const sel = e.target.closest("#qv-option-select");
+      if (!sel) return;
+      state.selectedSize = sel.value;
+    }
+
+    if (state.activeProduct.price !== null) {
       const updatedPrice = resolvePrice(state.activeProduct, state.selectedSize);
       qvPrice.textContent = formatMoney(updatedPrice);
       qvAddBtn.textContent = `Add to Bag — ${formatMoney(updatedPrice)}`;
