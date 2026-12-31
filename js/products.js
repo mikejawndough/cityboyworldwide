@@ -1,9 +1,9 @@
 /* ============================================================================
-   CityBoy Worldwide — Editable Store Configuration & Product Catalog
+   CityBoy Worldwide — Editable Store Configuration & Fallback Catalog
    ----------------------------------------------------------------------------
-   Update your Stripe checkout Worker URL, contact details, social links, and
-   products right here. Keep server-side prices & Printify variant IDs in sync
-   inside worker/src/catalog.js!
+   Merch items are auto-synced from Printify into data/merch-catalog.json.
+   Add real 1-of-1 epoxy art originals below (and mirror in worker/src/catalog.js)
+   whenever your first drop is ready!
    ============================================================================ */
 
 window.CBW_CONFIG = {
@@ -25,100 +25,21 @@ window.CBW_CONFIG = {
   streamEmbedUrl: ""
 };
 
-window.CBW_PRODUCTS = [
-  {
-    id: "cbw-hoodie-01",
-    sku: "PRN-001",
-    title: "Heavyweight Worldwide Hoodie",
-    category: "printify",
-    fulfillment: "printify",
-    fulfillmentLabel: "Made to order & shipped worldwide",
-    badge: "Merch Drop",
-    price: 68,
-    image: "assets/images/merch-hoodie.jpg",
-    description: "Oversized washed-black fleece hoodie built for daily rotation. Ordered directly through CityBoy Worldwide and shipped worldwide with tracking.",
-    specs: ["400 GSM combed cotton blend", "Dropped shoulder boxy fit", "Made to order • Worldwide shipping"],
-    sizes: ["S", "M", "L", "XL", "2XL"],
-    featured: 1,
-    isSample: true
-  },
-  {
-    id: "cbw-epoxy-wall-01",
-    sku: "EPX-101",
-    title: "Obsidian & Gold Resin Wall Panel",
-    category: "epoxy",
-    fulfillment: "studio",
-    fulfillmentLabel: "Handcrafted & shipped by CityBoy Worldwide studio",
-    badge: "1 of 1 Resin",
-    price: 295,
-    image: "assets/images/epoxy-wall-art.jpg",
-    description: "Original hand-poured epoxy resin wall art layered with deep obsidian, electric cyan mist, and metallic amber gold veining. Framed in matte black aluminum.",
-    specs: ["24\" × 36\" framed panel", "High-gloss UV-resistant resin", "Shipped directly from our studio"],
-    sizes: [],
-    featured: 2,
-    isSample: true
-  },
-  {
-    id: "cbw-cap-mug-01",
-    sku: "PRN-002",
-    title: "Washed Cap & Matte Ceramic Mug",
-    category: "printify",
-    fulfillment: "printify",
-    fulfillmentLabel: "Made to order & shipped worldwide",
-    badge: "Merch Drop",
-    price: 42,
-    image: "assets/images/merch-cap-mug.jpg",
-    description: "Low-profile washed charcoal cap paired with a 15oz matte black ceramic mug for studio mornings and late-night sessions.",
-    specs: ["Adjustable strapback fit", "Dishwasher-safe matte mug", "Made to order • Worldwide shipping"],
-    sizes: ["One Size"],
-    featured: 3,
-    isSample: true
-  },
-  {
-    id: "cbw-epoxy-coasters-01",
-    sku: "EPX-102",
-    title: "Hex Quartz & Emerald Coaster Set",
-    category: "epoxy",
-    fulfillment: "studio",
-    fulfillmentLabel: "Handcrafted & shipped by CityBoy Worldwide studio",
-    badge: "Ready to Ship",
-    price: 58,
-    image: "assets/images/epoxy-coasters.jpg",
-    description: "Set of four hexagonal resin coasters featuring deep emerald, obsidian black, pearl marble, and hand-painted metallic gold edges.",
-    specs: ["Set of 4 matching coasters", "Heat-resistant cured finish", "Shipped directly from our studio"],
-    sizes: [],
-    featured: 4,
-    isSample: true
-  },
-  {
-    id: "cbw-epoxy-pour-01",
-    sku: "EPX-103",
-    title: "Midnight Teal & Gold Pour (18\" × 24\")",
-    category: "epoxy",
-    fulfillment: "studio",
-    fulfillmentLabel: "Handcrafted & shipped by CityBoy Worldwide studio",
-    badge: "1 of 1 Resin",
-    price: 185,
-    image: "assets/images/studio-pour.jpg",
-    description: "Original hand-poured resin panel swirling deep teal-obsidian with metallic gold veining and a mirror-gloss flood coat.",
-    specs: ["18\" × 24\" original panel", "Metallic pigment & flood coat", "Shipped directly from our studio"],
-    sizes: [],
-    featured: 5,
-    isSample: true
-  },
-  {
-    id: "cbw-upcoming-01",
-    sku: "DROP-04",
-    title: "Next Capsule & New Releases",
-    category: "upcoming",
-    fulfillment: "upcoming",
-    badge: "Coming Soon",
-    price: null,
-    image: "assets/images/hero-epoxy.jpg",
-    description: "More products, limited-run collaborations, and new creative lanes are on the way. Join the drop list below for early access before launch.",
-    specs: ["Early email notification", "Limited first-run quantities", "Expanding brand catalog"],
-    sizes: [],
-    featured: 6,
-    isSample: false
-  }
-];
+// No epoxy originals live yet — add real 1-of-1 pieces here using this format:
+// {
+//   id: "cbw-epoxy-001",
+//   sku: "EPX-001",
+//   title: "Piece Name",
+//   category: "epoxy",
+//   fulfillment: "studio",
+//   fulfillmentLabel: "Handcrafted & shipped from Yuma, AZ studio",
+//   badge: "1 of 1 Resin",
+//   price: 250,
+//   image: "assets/images/your-photo.jpg",
+//   description: "Short gallery description of the piece.",
+//   specs: ["18\" × 24\" original panel", "UV-resistant flood coat", "1 of 1 — signed"],
+//   sizes: [],
+//   featured: 1,
+//   isSample: false
+// }
+window.CBW_PRODUCTS = [];
