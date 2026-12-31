@@ -189,10 +189,8 @@
         matchesFilter = true;
       } else if (state.filter === "1-of-1") {
         matchesFilter = (p.badge || "").toLowerCase().includes("1 of 1");
-      } else if (state.filter === "made-to-order") {
-        matchesFilter = (p.badge || "").toLowerCase().includes("made to order");
-      } else if (state.filter === "custom") {
-        matchesFilter = (p.badge || "").toLowerCase().includes("custom");
+      } else if (state.filter === "ready-to-ship") {
+        matchesFilter = (p.badge || "").toLowerCase().includes("ready to ship");
       } else {
         matchesFilter = p.category === state.filter;
       }
@@ -647,15 +645,6 @@
     statusEl.textContent = `${successMessage} (Preview mode — set formEndpoint in js/products.js to receive live submissions.)`;
     form.reset();
   }
-
-  document.getElementById("commission-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    handleFormSubmit(
-      e.currentTarget,
-      document.getElementById("commission-status"),
-      "Request saved! We'll follow up with a custom quote."
-    );
-  });
 
   document.getElementById("newsletter-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
