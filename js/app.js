@@ -4,7 +4,7 @@
 
 (() => {
   const config = window.CBW_CONFIG || {};
-  const products = Array.isArray(window.CBW_PRODUCTS) ? window.CBW_PRODUCTS : [];
+  let products = Array.isArray(window.CBW_PRODUCTS) ? [...window.CBW_PRODUCTS] : [];
   const BAG_KEY = "cbw_bag_v1";
 
   const catalogMode = grid?.dataset.catalogMode || "all";
@@ -406,12 +406,22 @@
 
     if (product.sizes && product.sizes.length) {
       qvSizeWrap.hidden = false;
-      qvSizePills.innerHTML = product.sizes
-        .map(
-          (size, idx) =>
-            `<button type="button" class="size-pill ${idx === 0 ? "is-selected" : ""}" data-size="${escapeHtml(size)}" role="radio" aria-checked="${idx === 0}">${escapeHtml(size)}</button>`
-        )
-        .join("");
+      const labelEl = qvSizeWrap.querySelector("label");
+      if (labelEl) {
+        labelEl.textContent = product.sizes.some((s) => s.includes(" / ")) ? "Option" : "Size";
+      }
+      if (product.sizes.length > 8) {
+        qvSizePills.innerHTML = `<select id="qv-option-select" style="width:100%;height:42px;padding:0 0.9rem;border-radius:var(--radius-sm);background:var(--bg-alt);border:1px solid var(--border-strong);color:var(--text)">${product.sizes
+          .map((size) => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`)
+          .join("")}</select>`;
+      } else {
+        qvSizePills.innerHTML = product.sizes
+          .map(
+            (size, idx) =>
+              `<button type="button" class="size-pill ${idx === 0 ? "is-selected" : ""}" data-size="${escapeHtml(size)}" role="radio" aria-checked="${idx === 0}">${escapeHtml(size)}</button>`
+          )
+          .join("");
+      }
     } else {
       qvSizeWrap.hidden = true;
       qvSizePills.innerHTML = "";
@@ -490,6 +500,17 @@
     if (!media) return;
     e.preventDefault();
     openQuickView(media.dataset.id);
+  });
+
+  qvSizePills?.addEventListener("change", (e) => {
+    const sel = e.target.closest("#qv-option-select");
+    if (!sel) return;
+    state.selectedSize = sel.value;
+    if (state.activeProduct && state.activeProduct.price !== null) {
+      const updatedPrice = resolvePrice(state.activeProduct, state.selectedSize);
+      qvPrice.textContent = formatMoney(updatedPrice);
+      qvAddBtn.textContent = `Add to Bag — ${formatMoney(updatedPrice)}`;
+    }
   });
 
   qvSizePills?.addEventListener("click", (e) => {
@@ -655,8 +676,24 @@
     );
   });
 
+  async function loadSyncedMerchCatalog() {
+    try {
+      const res = await fetch("data/merch-catalog.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.products) || data.products.length === 0) return;
+
+      const nonMerch = products.filter((p) => p.category !== "printify");
+      products = [...data.products, ...nonMerch];
+      renderProducts();
+    } catch {
+      // Keep fallback preview products if catalog JSON hasn't synced yet
+    }
+  }
+
   // Init
   hydrateLinks();
   renderProducts();
   renderBag();
+  loadSyncedMerchCatalog();
 })();
