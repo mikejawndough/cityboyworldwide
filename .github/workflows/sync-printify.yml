@@ -1,0 +1,39 @@
+name: Sync Printify Merch Catalog
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch Printify products
+        env:
+          PRINTIFY_API_TOKEN: ${{ secrets.PRINTIFY_API_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+        run: node scripts/sync-printify.mjs
+
+      - name: Commit updated catalog if changed
+        run: |
+          if git diff --quiet data/merch-catalog.json worker/src/printify-catalog.generated.json; then
+            echo "No merch catalog changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/merch-catalog.json worker/src/printify-catalog.generated.json
+          git commit -m "chore: sync Printify merch catalog"
+          git push
