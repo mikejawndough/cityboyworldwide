@@ -1,0 +1,20 @@
+name = "cityboyworldwide-checkout"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_URL = "https://cityboyworldwide.com"
+ALLOWED_ORIGINS = "https://cityboyworldwide.com,https://www.cityboyworldwide.com,https://mikejawndough.github.io"
+SHIPPING_COUNTRIES = "US,CA,GB,AU"
+FLAT_SHIPPING_CENTS = "995"
+# Keep "true" while testing in Stripe Test Mode so no real Printify orders are billed
+PRINTIFY_DRY_RUN = "true"
+
+# Set secrets with Wrangler (NEVER commit real keys to GitHub):
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET
+#   npx wrangler secret put PRINTIFY_API_TOKEN
+#   npx wrangler secret put PRINTIFY_SHOP_ID
+# Optional email alerts for studio epoxy art orders (via Resend):
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put NOTIFY_EMAIL
