@@ -138,6 +138,37 @@
         ttLink.rel = "noopener noreferrer";
       }
     }
+
+    // Stream links & optional live embed player on stream.html
+    const twitchBtn = document.getElementById("stream-twitch-link");
+    if (twitchBtn && config.twitchUrl) {
+      twitchBtn.href = config.twitchUrl;
+      twitchBtn.target = "_blank";
+      twitchBtn.rel = "noopener noreferrer";
+    }
+    const ytBtn = document.getElementById("stream-youtube-link");
+    if (ytBtn && config.youtubeUrl) {
+      ytBtn.href = config.youtubeUrl;
+      ytBtn.target = "_blank";
+      ytBtn.rel = "noopener noreferrer";
+    }
+    const kickBtn = document.getElementById("stream-kick-link");
+    if (kickBtn && config.kickUrl) {
+      kickBtn.href = config.kickUrl;
+      kickBtn.target = "_blank";
+      kickBtn.rel = "noopener noreferrer";
+    }
+    const stage = document.getElementById("stream-stage");
+    if (stage && config.streamEmbedUrl) {
+      const iframe = document.createElement("iframe");
+      iframe.src = config.streamEmbedUrl;
+      iframe.title = "CityBoy Worldwide Live Stream";
+      iframe.allowFullscreen = true;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      stage.appendChild(iframe);
+      const placeholder = stage.querySelector(".stream-stage-overlay");
+      if (placeholder) placeholder.hidden = true;
+    }
   }
 
   function getFilteredProducts() {
