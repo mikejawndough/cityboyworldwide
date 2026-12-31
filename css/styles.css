@@ -126,6 +126,10 @@ code {
   color: #a9d4ff;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1293,6 +1297,13 @@ code {
   align-items: center;
   gap: 0.7rem;
   margin-top: 2.5rem;
+}
+
+.load-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .load-more-count {
