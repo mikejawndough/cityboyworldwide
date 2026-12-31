@@ -7,6 +7,8 @@
   const products = Array.isArray(window.CBW_PRODUCTS) ? window.CBW_PRODUCTS : [];
   const BAG_KEY = "cbw_bag_v1";
 
+  const catalogMode = grid?.dataset.catalogMode || "all";
+
   const state = {
     filter: "all",
     query: "",
@@ -140,15 +142,37 @@
 
   function getFilteredProducts() {
     const q = state.query.trim().toLowerCase();
-    const list = products.filter((p) => {
-      const matchesCat = state.filter === "all" || p.category === state.filter;
+    let base = products;
+
+    if (catalogMode === "printify") {
+      base = products.filter((p) => p.category === "printify");
+    } else if (catalogMode === "epoxy") {
+      base = products.filter((p) => p.category === "epoxy");
+    } else if (catalogMode === "featured") {
+      base = products.filter((p) => p.featured && p.category !== "upcoming").slice(0, 3);
+    }
+
+    const list = base.filter((p) => {
+      let matchesFilter = true;
+      if (state.filter === "all") {
+        matchesFilter = true;
+      } else if (state.filter === "1-of-1") {
+        matchesFilter = (p.badge || "").toLowerCase().includes("1 of 1");
+      } else if (state.filter === "made-to-order") {
+        matchesFilter = (p.badge || "").toLowerCase().includes("made to order");
+      } else if (state.filter === "custom") {
+        matchesFilter = (p.badge || "").toLowerCase().includes("custom");
+      } else {
+        matchesFilter = p.category === state.filter;
+      }
+
       const matchesQuery =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         p.badge.toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
+      return matchesFilter && matchesQuery;
     });
 
     return list.sort((a, b) => {
@@ -166,6 +190,7 @@
   }
 
   function renderProducts() {
+    if (!grid) return;
     const list = getFilteredProducts();
     if (!list.length) {
       grid.innerHTML = `<div class="empty-state">No items match your filter. Try clearing the search or switching categories.</div>`;
@@ -183,7 +208,7 @@
             : "is-upcoming";
 
         const primaryAction = isUpcoming
-          ? `<a href="#contact" class="card-btn" style="text-align:center">Notify Me</a>`
+          ? `<a href="contact.html" class="card-btn" style="text-align:center">Notify Me</a>`
           : `<button type="button" class="card-btn" data-action="add" data-id="${escapeHtml(item.id)}">Add to Bag</button>`;
 
         return `
@@ -458,7 +483,7 @@
     if (!state.activeProduct) return;
     if (state.activeProduct.category === "upcoming" || state.activeProduct.price === null) {
       closeQuickView();
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      window.location.href = "contact.html";
       return;
     }
     addToBag(state.activeProduct.id, state.selectedSize);
