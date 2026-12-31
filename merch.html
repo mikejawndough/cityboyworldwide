@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printify Merch — CityBoy Worldwide</title>
+  <meta name="description" content="Shop CityBoy Worldwide apparel and accessories produced and shipped worldwide via Printify with direct Stripe checkout.">
+  <link rel="canonical" href="https://cityboyworldwide.com/merch.html">
+  <meta property="og:title" content="Printify Merch — CityBoy Worldwide">
+  <meta property="og:description" content="Heavyweight hoodies, headwear, and daily gear fulfilled worldwide via Printify.">
+  <meta property="og:url" content="https://cityboyworldwide.com/merch.html">
+  <meta property="og:image" content="https://cityboyworldwide.com/assets/images/merch-hoodie.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <p>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Printify Merch &mdash; Printed to Order &amp; Shipped Worldwide</span>
+      </p>
+      <a href="epoxy.html">Check Out Epoxy Art &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CityBoy Worldwide Home">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-text">
+          <strong>CityBoy</strong>
+          <span>Worldwide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="merch.html" class="is-active" aria-current="page">Printify Merch</a>
+        <a href="epoxy.html">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-button" id="bag-toggle" aria-label="Open shopping bag" aria-controls="bag-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="index.html">Home</a>
+      <a href="merch.html" class="is-active" aria-current="page">Printify Merch</a>
+      <a href="epoxy.html">Epoxy Art</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img src="assets/images/merch-hoodie.jpg" alt="">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Printify Merch</p>
+          <h1>Apparel &amp; <span class="accent-gradient">Everyday Drops</span></h1>
+          <p class="lead">
+            Streetwear essentials, headwear, and daily gear bought directly on CityBoy Worldwide and fulfilled automatically through Printify.
+          </p>
+        </div>
+
+        <div class="page-hero-meta">
+          <span class="info-pill is-cyan">Print-on-Demand</span>
+          <span class="info-pill">Stripe Checkout</span>
+          <span class="info-pill">Global Tracking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merch Catalog -->
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="catalog-toolbar" role="region" aria-label="Merch filters">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.2rem">Collection</p>
+            <h2 style="margin:0;font-family:var(--font-display);font-size:1.4rem">Printify Lineup</h2>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-field" for="catalog-search">
+              <span class="sr-only">Search merch</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="catalog-search" placeholder="Search merch..." autocomplete="off">
+            </label>
+
+            <label class="sort-field" for="catalog-sort">
+              <span class="sr-only">Sort merch</span>
+              <select id="catalog-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" data-catalog-mode="printify" aria-live="polite"></div>
+
+        <div class="catalog-note">
+          <p>
+            <strong>How Merch Orders Work:</strong> Pay once at checkout using Stripe. Your order automatically sends to Printify for production, quality control, and worldwide shipping with tracking emailed directly to you.
+          </p>
+          <a href="epoxy.html" class="btn btn-outline-sm">Browse Epoxy Art &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fulfillment Strip -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Fulfillment</p>
+            <h2 class="section-title">From Our Site to Your Door</h2>
+          </div>
+        </div>
+
+        <div class="info-strip-grid">
+          <article class="info-card">
+            <span class="pillar-index">01</span>
+            <h3>Direct Checkout</h3>
+            <p>Check out directly on cityboyworldwide.com via Stripe — cards, Apple Pay, and Google Pay supported.</p>
+          </article>
+          <article class="info-card">
+            <span class="pillar-index">02</span>
+            <h3>Printed to Order</h3>
+            <p>Every item is freshly printed via Printify once ordered — zero cheap bulk deadstock sitting around.</p>
+          </article>
+          <article class="info-card">
+            <span class="pillar-index">03</span>
+            <h3>Automatic Tracking</h3>
+            <p>Printify emails tracking straight to your inbox the moment your package ships out.</p>
+          </article>
+        </div>
+
+        <div class="coming-soon-banner" style="margin-top:2rem">
+          <div>
+            <h3>More Printify Drops Incoming</h3>
+            <p>We're expanding this tab with tees, hoodies, hats, and accessories. Drop your email for early alerts whenever new designs go live.</p>
+          </div>
+          <a href="contact.html#drop-list" class="btn btn-primary">Join the Drop List</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">CB</span>
+          <span class="brand-text">
+            <strong>CityBoy</strong>
+            <span>Worldwide</span>
+          </span>
+        </a>
+        <p>Printify merch, handcrafted epoxy art, and more coming soon.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="merch.html">Printify Merch</a>
+        <a href="epoxy.html">Epoxy Art</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Epoxy Studio</h4>
+        <a href="epoxy.html">Available Pieces</a>
+        <a href="epoxy.html#craft">Our Process</a>
+        <a href="epoxy.html#commission">Custom Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:hello@cityboyworldwide.com" id="footer-email-link">Email Us</a>
+        <a href="contact.html">Instagram</a>
+        <a href="contact.html">TikTok</a>
+        <a href="contact.html#drop-list">Drop List</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> CityBoy Worldwide. All rights reserved.</p>
+      <p class="mono-subtle">cityboyworldwide.com</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="icon-close" id="qv-close" aria-label="Close product details">&times;</button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img id="qv-image" src="" alt="">
+        </div>
+        <div class="qv-body">
+          <div class="qv-meta">
+            <span class="product-badge" id="qv-badge"></span>
+            <span class="spec-label" id="qv-sku"></span>
+          </div>
+          <h3 id="qv-title"></h3>
+          <p class="qv-price" id="qv-price"></p>
+          <p class="qv-description" id="qv-description"></p>
+
+          <ul class="qv-specs" id="qv-specs"></ul>
+
+          <div class="qv-options" id="qv-size-wrap" hidden>
+            <label for="qv-size">Size</label>
+            <div class="size-pills" id="qv-size-pills" role="radiogroup" aria-label="Select size"></div>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" class="btn btn-primary btn-full" id="qv-add-btn">Add to Bag</button>
+            <a href="#" class="btn btn-secondary btn-full" id="qv-external-btn" target="_blank" rel="noopener noreferrer" hidden>Buy Now &nearr;</a>
+          </div>
+          <p class="qv-note" id="qv-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true">
+    <div class="bag-header">
+      <h2 id="bag-title">Your Bag</h2>
+      <button type="button" class="icon-close" id="bag-close" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="bag-items" id="bag-items"></div>
+
+    <div class="bag-footer">
+      <div class="bag-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong id="bag-subtotal">$0.00</strong>
+      </div>
+      <p class="bag-hint">Secure checkout via Stripe. Printify merch ships automatically from Printify; epoxy art ships directly from our studio.</p>
+      <button type="button" class="btn btn-primary btn-full" id="bag-checkout-btn">Checkout Securely with Stripe</button>
+      <p class="form-status" id="bag-checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
