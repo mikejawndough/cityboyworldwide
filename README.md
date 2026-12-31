@@ -6,7 +6,7 @@ Official multi-tab storefront for **CityBoy Worldwide** (`cityboyworldwide.com`)
 
 - `index.html` — **Home** tab (hero, section portals, featured picks, brand overview)
 - `merch.html` — **Printify Merch** tab (apparel & accessories fulfilled automatically by Printify)
-- `epoxy.html` — **Epoxy Art** tab (filtered gallery, studio process, custom commission inquiry)
+- `art.html` — **Epoxy Art** tab (filtered gallery, studio process, custom commission inquiry)
 - `contact.html` — **Contact** tab (direct links, drop-list signup, future sections)
 - `success.html` / `cancel.html` — Post-Stripe Checkout confirmation and pause pages
 
