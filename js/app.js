@@ -219,11 +219,19 @@
     renderProducts();
   }
 
+  function resolvePrice(product, size) {
+    if (product?.sizePrices && size && typeof product.sizePrices[size] === "number") {
+      return product.sizePrices[size];
+    }
+    return product?.price ?? null;
+  }
+
   function addToBag(productId, size) {
     const product = products.find((p) => p.id === productId);
     if (!product || product.price === null) return;
 
     const chosenSize = size || (product.sizes && product.sizes[0]) || "";
+    const unitPrice = resolvePrice(product, chosenSize);
     const key = `${product.id}__${chosenSize}`;
     const existing = state.bag.find((i) => i.key === key);
 
@@ -234,9 +242,10 @@
         key,
         id: product.id,
         title: product.title,
-        price: product.price,
+        price: unitPrice,
         image: product.image,
         badge: product.badge,
+        fulfillment: product.fulfillment || (product.category === "printify" ? "printify" : "studio"),
         size: chosenSize,
         qty: 1
       });
@@ -284,7 +293,7 @@
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">
           <div>
             <p class="bag-item-title">${escapeHtml(item.title)}</p>
-            <p class="bag-item-meta">${escapeHtml(item.badge)}${item.size ? ` &bull; Size ${escapeHtml(item.size)}` : ""} &bull; ${escapeHtml(formatMoney(item.price))}</p>
+            <p class="bag-item-meta">${escapeHtml(item.badge)}${item.size ? ` &bull; ${escapeHtml(item.size)}` : ""} &bull; ${escapeHtml(formatMoney(item.price))}<br>${item.fulfillment === "printify" ? "Ships via Printify" : "Ships from CBW studio"}</p>
             <div class="bag-item-controls">
               <div class="qty-stepper">
                 <button type="button" data-bag-action="dec" data-key="${escapeHtml(item.key)}" aria-label="Decrease quantity">&minus;</button>
@@ -331,9 +340,10 @@
         ? "is-epoxy"
         : "is-upcoming"
     }`;
+    const currentPrice = resolvePrice(product, state.selectedSize);
     qvSku.textContent = product.sku;
     qvTitle.textContent = product.title;
-    qvPrice.textContent = formatMoney(product.price);
+    qvPrice.textContent = formatMoney(currentPrice);
     qvDesc.textContent = product.description;
 
     qvSpecs.innerHTML = (product.specs || [])
@@ -357,19 +367,21 @@
     if (isUpcoming) {
       qvAddBtn.textContent = "Join the Drop List";
     } else {
-      qvAddBtn.textContent = `Add to Bag — ${formatMoney(product.price)}`;
+      qvAddBtn.textContent = `Add to Bag — ${formatMoney(currentPrice)}`;
     }
 
     if (product.externalUrl) {
       qvExternalBtn.hidden = false;
       qvExternalBtn.href = product.externalUrl;
-      qvExternalBtn.textContent = `${product.externalLabel || "Buy on Printify"} ↗`;
+      qvExternalBtn.textContent = `${product.externalLabel || "Buy Now"} ↗`;
     } else {
       qvExternalBtn.hidden = true;
     }
 
-    qvNote.textContent = product.isSample
-      ? "Preview catalog item — edit details, pricing, and checkout links in js/products.js."
+    qvNote.textContent = product.fulfillmentLabel
+      ? `${product.fulfillmentLabel}.`
+      : product.isSample
+      ? "Preview catalog item — edit details in js/products.js and worker/src/catalog.js."
       : "Future release slot ready for new CityBoy Worldwide drops.";
 
     qvModal.hidden = false;
@@ -435,6 +447,11 @@
       btn.classList.toggle("is-selected", selected);
       btn.setAttribute("aria-checked", String(selected));
     });
+    if (state.activeProduct && state.activeProduct.price !== null) {
+      const updatedPrice = resolvePrice(state.activeProduct, state.selectedSize);
+      qvPrice.textContent = formatMoney(updatedPrice);
+      qvAddBtn.textContent = `Add to Bag — ${formatMoney(updatedPrice)}`;
+    }
   });
 
   qvAddBtn?.addEventListener("click", () => {
@@ -467,22 +484,56 @@
     if (bagAction === "remove") removeItem(key);
   });
 
-  bagCheckoutBtn?.addEventListener("click", () => {
+  bagCheckoutBtn?.addEventListener("click", async () => {
     if (!state.bag.length) {
       bagCheckoutStatus.textContent = "Add at least one item to your bag first.";
       bagCheckoutStatus.classList.add("is-error");
       return;
     }
+
+    bagCheckoutStatus.classList.remove("is-error");
+    const apiBase = (config.checkoutApiUrl || "").replace(/\/$/, "");
+
+    if (apiBase) {
+      bagCheckoutBtn.disabled = true;
+      bagCheckoutBtn.textContent = "Redirecting to Stripe...";
+      bagCheckoutStatus.textContent = "";
+      try {
+        const res = await fetch(`${apiBase}/api/create-checkout-session`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: state.bag.map((item) => ({
+              id: item.id,
+              size: item.size,
+              qty: item.qty
+            }))
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.url) {
+          throw new Error(data?.error || "Unable to start Stripe Checkout.");
+        }
+        window.location.href = data.url;
+        return;
+      } catch (err) {
+        bagCheckoutStatus.textContent = err.message || "Could not reach checkout server. Please try again.";
+        bagCheckoutStatus.classList.add("is-error");
+        bagCheckoutBtn.disabled = false;
+        bagCheckoutBtn.textContent = "Checkout Securely with Stripe";
+        return;
+      }
+    }
+
     const subtotal = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
     const lines = state.bag
-      .map((i) => `• ${i.qty}× ${i.title}${i.size ? ` (${i.size})` : ""} — ${formatMoney(i.price * i.qty)}`)
+      .map((i) => `• ${i.qty}× ${i.title}${i.size ? ` (${i.size})` : ""} — ${formatMoney(i.price * i.qty)} [${i.fulfillment === "printify" ? "Printify" : "Studio Epoxy"}]`)
       .join("\n");
     const subject = encodeURIComponent("CityBoy Worldwide — Order Inquiry");
     const body = encodeURIComponent(
       `Hi CityBoy Worldwide,\n\nI'd like to inquire about ordering:\n${lines}\n\nEstimated Subtotal: ${formatMoney(subtotal)}\n\nThanks!`
     );
-    bagCheckoutStatus.classList.remove("is-error");
-    bagCheckoutStatus.innerHTML = `Preview mode — connect Printify/Stripe checkout links, or <a href="mailto:${escapeHtml(config.email || "hello@cityboyworldwide.com")}?subject=${subject}&body=${body}" style="text-decoration:underline;color:#f4f2ed">email this order summary</a>.`;
+    bagCheckoutStatus.innerHTML = `Stripe checkout ready — deploy <code>worker/</code> and set <code>checkoutApiUrl</code> in <code>js/products.js</code> to go live, or <a href="mailto:${escapeHtml(config.email || "hello@cityboyworldwide.com")}?subject=${subject}&body=${body}" style="text-decoration:underline;color:#f4f2ed">email this order summary</a>.`;
   });
 
   // Mobile Menu
