@@ -153,11 +153,16 @@ async function main() {
     const cleanDesc = stripHtml(product.description);
     const firstSku = enabledVariants[0]?.sku || `CBW-${String(idx + 1).padStart(3, "0")}`;
 
+    const tags = Array.isArray(product.tags)
+      ? product.tags.map((t) => String(t).trim()).filter(Boolean)
+      : [];
+
     frontendProducts.push({
       id: itemId,
       sku: firstSku,
       title: String(product.title || "CityBoy Worldwide Merch").trim(),
       category: "printify",
+      tags,
       fulfillment: "printify",
       fulfillmentLabel: "Made to order & shipped worldwide",
       badge: "Merch Drop",
