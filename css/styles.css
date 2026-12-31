@@ -4,22 +4,22 @@
    ============================================================================ */
 
 :root {
-  /* Deep NYC Navy-Obsidian Base (Yankees midnight slate) */
-  --bg: #060911;
-  --bg-alt: #0b111e;
-  --surface: #11192a;
-  --surface-hover: #18233a;
-  --border: rgba(245, 247, 250, 0.12);
-  --border-strong: rgba(245, 247, 250, 0.24);
+  /* Rich Dark New York Midnight Navy (Yankees / Knicks / Mets base) */
+  --bg: #081226;
+  --bg-alt: #0d1a33;
+  --surface: #132342;
+  --surface-hover: #1b3057;
+  --border: rgba(145, 190, 255, 0.16);
+  --border-strong: rgba(145, 190, 255, 0.3);
 
   /* Crisp Chalk / Pinstripe White */
   --text: #f5f7fa;
-  --text-muted: #a8b3c7;
-  --text-subtle: #6e7b94;
+  --text-muted: #b4c2d9;
+  --text-subtle: #7e92b2;
 
-  /* Authentic New York Colors */
-  --ny-blue: #1a75cf;           /* Knicks / Mets Royal Blue */
-  --ny-blue-bright: #3b9cff;
+  /* Bold New York Colors */
+  --ny-blue: #006bb6;           /* Knicks / Mets Royal Blue */
+  --ny-blue-bright: #3399ff;
   --ny-orange: #f58426;         /* Knicks / Mets Empire Orange */
   --ny-orange-hover: #ff9840;
   --ny-gold: #f5c518;           /* MetroCard / Taxi Yellow */
@@ -70,8 +70,9 @@ body {
   font-family: var(--font-body);
   background: var(--bg);
   background-image:
-    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(26, 117, 207, 0.16), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 88% 10%, rgba(245, 132, 38, 0.11), transparent 58%);
+    radial-gradient(ellipse 80% 50% at 12% 0%, rgba(0, 107, 182, 0.34), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 90% 8%, rgba(245, 132, 38, 0.22), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(0, 107, 182, 0.22), transparent 60%);
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.6;
@@ -200,10 +201,10 @@ code {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(6, 9, 17, 0.9);
+  background: rgba(8, 18, 38, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(51, 153, 255, 0.28);
 }
 
 .header-inner {
@@ -561,10 +562,10 @@ code {
   inset: 0;
   background:
     var(--ny-stripe),
-    radial-gradient(circle at 80% 25%, rgba(26, 117, 207, 0.28), transparent 48%),
-    radial-gradient(circle at 60% 85%, rgba(245, 132, 38, 0.22), transparent 45%),
-    linear-gradient(90deg, rgba(6, 9, 17, 0.95) 0%, rgba(8, 16, 33, 0.72) 50%, rgba(6, 9, 17, 0.24) 100%),
-    linear-gradient(180deg, rgba(6, 9, 17, 0.22) 0%, rgba(6, 9, 17, 0.14) 40%, rgba(6, 9, 17, 0.96) 100%);
+    radial-gradient(circle at 82% 22%, rgba(0, 107, 182, 0.42), transparent 50%),
+    radial-gradient(circle at 68% 82%, rgba(245, 132, 38, 0.34), transparent 48%),
+    linear-gradient(90deg, rgba(8, 18, 38, 0.95) 0%, rgba(10, 26, 56, 0.72) 52%, rgba(8, 18, 38, 0.28) 100%),
+    linear-gradient(180deg, rgba(8, 18, 38, 0.25) 0%, rgba(8, 18, 38, 0.14) 40%, rgba(8, 18, 38, 0.97) 100%);
 }
 
 .hero-content {
@@ -672,9 +673,10 @@ code {
   inset: 0;
   background:
     var(--ny-stripe),
-    radial-gradient(circle at 82% 20%, rgba(26, 117, 207, 0.28), transparent 45%),
-    linear-gradient(90deg, rgba(6, 9, 17, 0.96) 0%, rgba(11, 20, 40, 0.78) 55%, rgba(6, 9, 17, 0.48) 100%),
-    linear-gradient(180deg, rgba(6, 9, 17, 0.24) 0%, rgba(6, 9, 17, 0.96) 100%);
+    radial-gradient(circle at 84% 20%, rgba(0, 107, 182, 0.4), transparent 48%),
+    radial-gradient(circle at 18% 90%, rgba(245, 132, 38, 0.24), transparent 44%),
+    linear-gradient(90deg, rgba(8, 18, 38, 0.96) 0%, rgba(13, 26, 51, 0.78) 55%, rgba(8, 18, 38, 0.46) 100%),
+    linear-gradient(180deg, rgba(8, 18, 38, 0.25) 0%, rgba(8, 18, 38, 0.96) 100%);
 }
 
 .page-hero-inner {
@@ -1707,7 +1709,7 @@ code {
   padding: 4rem 0 2rem;
   border-top: 2px solid transparent;
   border-image: var(--ny-gradient) 1;
-  background: #04060c;
+  background: #050c1a;
 }
 
 .footer-inner {
