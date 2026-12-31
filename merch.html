@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/styles.css?v=nyc5">
+  <link rel="stylesheet" href="css/styles.css?v=nyc7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,9 +110,16 @@
     <section class="section" id="shop">
       <div class="container">
         <div class="catalog-toolbar" role="region" aria-label="Merch filters">
-          <div>
-            <p class="eyebrow" style="margin-bottom:0.2rem">Collection</p>
-            <h2 style="margin:0;font-family:var(--font-display);font-size:2.3rem;font-weight:400;letter-spacing:0.03em;line-height:1">Merch Lineup</h2>
+          <div class="filter-tabs" role="tablist" aria-label="Merch categories">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="tees">Tees</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="hoodies">Hoodies</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="crewnecks">Crewnecks</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="hats-bags">Hats &amp; Bags</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="mugs">Mugs</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="home-desk">Home &amp; Desk</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="money-mafia">Money Mafia</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cinema-smoke">Cinema Smoke</button>
           </div>
 
           <div class="toolbar-right">
@@ -137,7 +144,17 @@
           </div>
         </div>
 
+        <div class="catalog-meta-bar" id="catalog-meta-bar" hidden>
+          <span id="catalog-count-label"></span>
+          <button type="button" class="catalog-reset-btn" id="catalog-reset-btn" hidden>Clear filters</button>
+        </div>
+
         <div class="product-grid" id="product-grid" data-catalog-mode="printify" aria-live="polite"></div>
+
+        <div class="load-more-wrap" id="load-more-wrap" hidden>
+          <button type="button" class="btn btn-secondary" id="load-more-btn">Load More</button>
+          <p class="load-more-count" id="load-more-count"></p>
+        </div>
 
         <div class="catalog-note">
           <p>
@@ -290,6 +307,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="js/products.js?v=3"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
